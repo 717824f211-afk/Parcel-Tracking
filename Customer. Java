@@ -1,0 +1,466 @@
+import java.time.LocalDateTime;
+
+import java.util.*;
+
+enum ParcelStatus (
+
+CREATED, IN TRANSIT, OUT FOR DELIVERY, DELIVERED, RETURNED
+
+enum ShipmentStatus {
+
+OPEN, IN TRANSIT, CLOSED
+
+}
+
+class Customer {
+
+String customerId;
+
+String name;
+String address;
+
+String phone;
+
+String email;
+
+public Customer(String customerId, String name, String address, String phone, String email) {
+
+this.customerId = customerId:
+
+this.name = name;
+
+this.address = address:
+
+this.phone phone;
+
+this.email email:
+
+@Override
+
+public String toString() {
+
+return String.format("Customer[id=%s, name=%s, addr=%s, phone=%s, email=%s]",
+
+customerId, name, address, phone, email);
+
+class Hub
+
+String hubId;
+
+String name;
+
+String location;
+
+public Hub(String hubId, String name, String location)
+
+this.hubId = hubId:
+
+this.name = name;
+
+this.location = location;
+
+@Override
+
+public String toString() { return String. format("Hub[id=%s, name=%s, location=%s]", hubId, name, location);
+
+class ProofOfDelivery {
+String proofId;
+
+String proofCode;
+
+LocalDateTime timestamp;
+
+public ProofOfDelivery(String proofId, String proofCode) {
+
+this.proofId = proofld;
+
+this.proofCode = proofCode;
+
+this.timestamp = LocalDateTime.now();
+
+@Override
+
+public String toString() {
+
+return String.format("POD[id=%s, code=%s, time=%s]", proofId, proofCode, timestamp);
+
+class DeliveryAttempt {
+
+String attemptId;
+
+Parcel parcel;
+
+LocalDateTime timestamp;
+
+boolean success:
+
+String remarks;
+
+ProofOfDelivery proof; // only non-null if success = true
+
+public DeliveryAttempt(String attemptId, Parcel parcel,
+
+boolean success, String remarks,
+
+ProofOfDelivery proof) {
+
+this.attemptId = attemptId;
+
+this.parcel = parcel;
+
+this.timestamp = LocalDate Time.now();
+
+this.success = success;
+
+this.remarks = remarks:
+
+this.proof = proof;
+}
+@Override
+
+
+public String toString() {
+
+return String.format("DeliveryAttempt[id=%s, time=%s, success=%s, remarks=%s, proof=%s]",
+
+attemptId, timestamp, success, remarks,
+
+(proof != null? proof.toString(): "none"));
+public String toString() {
+
+return String.format("POD[id=%s, code=%s, time=%s]", proofId, proofCode, timestamp);
+
+class DeliveryAttempt {
+
+String attemptId;
+
+Parcel parcel;
+
+LocalDateTime timestamp;
+
+boolean success;
+
+String remarks;
+
+ProofOfDelivery proof; // only non-null if success = true
+
+public Delivery Attempt(String attemptId, Parcel parcel,
+
+boolean success, String remarks,
+
+ProofOfDelivery proof) {
+
+this.attemptId = attemptId;
+
+this.parcel = parcel;
+
+this.timestamp = LocalDateTime.now();
+
+this.success success;
+
+this.remarks = remarks:
+
+this.proof= proof;
+@Override
+
+public String toString() {
+
+return String.format("DeliveryAttempt[id-%s, time=%s, success=%s, remarks=%s,
+
+proof=%s]",
+
+attemptId, timestamp, success, remarks,
+
+(proof != null ? proof.toString(): "none"));
+
+class ScanEvent {
+
+String scanId;
+
+Parcel parcel;
+
+Hub hub:
+
+LocalDateTime timestamp;
+
+ParcelStatus statusAtScan;
+
+public ScanEvent(String scanId, Parcel parcel, Hub hub, ParcelStatus statusAtScan) {
+
+this.scanId = scanId;
+
+this.parcel = parcel;
+
+this.hub = hub:
+
+this.timestamp = LocalDate Time.now();
+
+this.statusAtScan = statusAtScan; }
+
+@Override
+
+public String toString() {
+
+return String.format("ScanEvent[id=%s, time-%s, hub=%s, status=%s]",
+
+scanId, timestamp, hub.hubId, statusAtScan);
+
+class Parcel {
+
+String parcelId;
+
+double weight;
+
+Customer sender:
+
+Customer recipient;
+
+List<Hub> route; // planned route of hubs
+
+List<ScanEvent> scanHistory = new ArrayList();
+
+List<DeliveryAttempt> deliveryAttempts = new ArrayList();
+
+ProofOfDelivery proof = null;
+
+ParcelStatus status ParcelStatus.CREATED;
+
+public Parcel(String parcelId, double weight,
+
+Customer sender, Customer recipient,
+
+List<Hub> route) {
+
+this.parcelId = parcelId;
+
+this.weight = weight;
+
+this.sender sender;
+
+this.recipient = recipient;
+
+this.route route;
+@Override
+
+public String toString() {
+
+return String.format("DeliveryAttempt[id=%s, time=%s, success=%s, remarks=%s,
+
+proof=%s]",
+
+attemptId, timestamp, success, remarks,
+
+(proof != null ? proof.toString(): "none"));
+
+class ScanEvent {
+
+String scanId;
+
+Parcel parcel;
+
+Hub hub:
+
+LocalDateTime timestamp;
+
+ParcelStatus statusAtScan;
+
+public ScanEvent(String scanId, Parcel parcel, Hub hub, ParcelStatus statusAtScan) {
+
+this.scanId = scanId;
+
+this.parcel = parcel;
+
+this.hub = hub:
+
+this.timestamp = LocalDate Time.now();
+
+this.statusAtScan = statusAtScan; }
+
+@Override
+
+public String toString() {
+
+return String.format("ScanEvent[id-%s, time=%s, hub=%s, status-%s]",
+
+scanId, timestamp, hub.hubId, statusAtScan);}}
+
+class Parcel {
+
+String parcelId;
+
+double weight;
+
+Customer sender;
+
+Customer recipient;
+
+List<Hub> route; // planned route of hubs
+
+List<ScanEvent> scanHistory = new ArrayList();
+List<DeliveryAttempt> deliveryAttempts = new ArrayList();
+
+ProofOfDelivery proof = null;
+
+ParcelStatus status = ParcelStatus.CREATED;
+
+public Parcel(String parcelId, double weight.
+
+Customer sender, Customer recipient,
+
+List<Hub> route) {
+
+this.parcelId = parcelId;
+
+this.weight weight;
+
+this.sender = sender;
+
+this.recipient = recipient;
+
+this.route = route:
+
+public void addScan(ScanEvent scan) {
+
+if (status == ParcelStatus.DELIVERED || status
+
+ParcelStatus.RETURNED) {
+
+throw new IllegalStateException(
+
+"Cannot scan a parcel already closed (delivered or returned).");
+
+scanHistory.add(scan);
+
+// Update status
+
+this.status = scan.statusAtScan:
+
+public void recordDelivery Attempt(DeliveryAttempt attempt) {
+
+if (status = ParcelStatus.DELIVERED || status == ParcelStatus.RETURNED) { throw new IllegalStateException(
+
+"Cannot attempt delivery on a closed parcel.");
+
+deliveryAttempts.add(attempt);
+
+if (attempt.success) { status = ParcelStatus. DELIVERED; this.proof = attempt.proof; }}
+
+public boolean isDelivered() {
+
+return status = ParcelStatus.DELIVERED;
+
+public boolean isReturned() {
+
+return status == ParcelStatus.RETURNED;
+
+public boolean canBeClosed() {
+
+return isDelivered() || isReturned();
+
+}
+
+@Override
+
+public String toString() {
+
+return String.format("Parcel[id=%s, weight=%.2f, status=%s, sender=%s, recipient=%s]" parcelId, weight, status,
+
+sender.customerId, recipient.customerId);
+
+public void printStatusTimeline() {
+
+System.out.println(" Status timeline for parcel "+ parcelId +"=");
+
+System.out.println(toString());
+@Override
+
+public String toString() {
+
+return String.format("Shipment[id=%s, origin=%s, dest=%s, status=%s, parcelCount=%d]", shipmentId, origin.hubId, destination.hubId, status, parcels.size());
+
+public void printSummary() {
+
+System.out.println(toString());
+
+System.out.println("Parcels in this shipment:");
+
+for (Parcel p: parcels) {
+
+System.out.println(" "+ p);
+
+class LogisticsSystem {
+
+Map<String, Customer> customers = new HashMap ();
+
+Map<String, Hub> hubs = new HashMap();
+
+Map<String, Shipment> shipments = new HashMap();
+
+Map<String, Parcel> parcels = new HashMap();
+
+public void createCustomer(String id, String name, String addr, String phone, String email) {
+
+if (customers.containsKey(id)) {
+
+throw new IllegalArgumentException("Customer ID already exists: "+ id);
+
+Customer c = new Customer(id, name, addr, phone, email);
+
+customers.put(id, c);
+
+public void createHub(String id, String name, String location) { if (hubs.containsKey(id)) {
+
+throw new IllegalArgumentException("Hub ID already exists: "+ id);
+
+Hub h = new Hub(id, name, location);
+
+hubs.put(id, h);
+System.out.print("Shipment ID to assign: ");
+
+String shipid = scanner.nextLine().trim();
+
+system.createParcel(pid, wt, sid, rid, route, shipid);
+
+System.out.println("Parcel created and assigned.");
+
+static void cmdRecordScan() { System.out.print("Enter parcel ID: "); String pid = scanner.nextLine().trim(); System.out.print("Enter hub ID: "); String hid = scanner.nextLine().trim();
+
+System.out.print("Enter status at scan (CREATED, IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, RETURNED): ");
+
+String st = scanner.nextLine().trim();
+
+ParcelStatus ps = ParcelStatus.valueOf(st);
+
+system.recordScan(pid, hid, ps);
+
+System.out.println("Scan recorded.");
+
+static void cmdRecordDeliveryAttempt() {
+
+System.out.print("Enter parcel ID: ");
+
+String pid = scanner.nextLine().trim();
+
+System.out.print("Was delivery successful? (yes/no): ");
+
+String yn = scanner.nextLine().trim().toLowerCase();
+
+boolean success = yn.equals("yes") || yn.equals("y");
+
+System.out.print("Remarks: ");
+
+String rem = scanner.nextLine().trim();
+
+String proof = null;
+
+
+if (success)
+
+System.out.print("Enter proof code / signature placeholder: ");
+
+proof = scanner.nextLine().trim();
+
+system.recordDeliveryAttempt(pid, success, rem, proof)
+System.out.println("Delivery attempt recorded.");
+
+static void cmdShowParcelStatus() { System.out.print("Enter parcel ID: "); String pid = scanner.nextLine().trim(); system.showParcelStatus(pid);
